@@ -817,7 +817,7 @@ struct OnboardingView: View {
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 14) {
                 Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 72, height: 72)
-                Text(L("Welcome to BeamNG Launcher")).font(.system(size: 24, weight: .bold)).fixedSize(horizontal: false, vertical: true)
+                Text(L("Welcome to Beam4Mac")).font(.system(size: 24, weight: .bold)).fixedSize(horizontal: false, vertical: true)
                 Text(L("Play BeamNG.drive on your Mac through Wine and Apple's Game Porting Toolkit. First, let's check that everything it needs is here."))
                     .font(.system(size: 13)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 Spacer()

@@ -1,4 +1,4 @@
--- PedalBox force feedback bridge (installed by BeamNG Launcher for Mac).
+-- PedalBox force feedback bridge (installed by Beam4Mac).
 --
 -- On a Mac the game can't talk to the wheel's motor (Wine has no force feedback driver for it).
 -- This mod takes the steering force BeamNG already computes and sends it over UDP to

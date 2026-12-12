@@ -1,4 +1,4 @@
-// BeamNG Launcher — runs BeamNG.drive on macOS through Wine + Apple D3DMetal (GPTK).
+// Beam4Mac — runs BeamNG.drive on macOS through Wine + Apple D3DMetal (GPTK).
 // Build: see build.sh next to this file.
 import SwiftUI
 import AppKit
@@ -127,7 +127,7 @@ struct LauncherConfig {
     func save() {
         func q(_ s: String) -> String { "\"" + s.replacingOccurrences(of: "\"", with: "\\\"") + "\"" }
         let text = """
-        # BeamNG launcher settings (written by the launcher app)
+        # Beam4Mac settings (written by the launcher app)
         GAME_DIR=\(q(gameDir))
         GAME_ARGS=\(q(fixTrees ? "-nogfxgpudriven" : ""))
         EXTRA_ARGS=\(q(extraArgs))
@@ -1030,7 +1030,7 @@ final class Launcher: ObservableObject {
 
     nonisolated static func latestRelease(_ repo: String) async throws -> (tag: String, assets: [Asset]) {
         var req = URLRequest(url: URL(string: "https://api.github.com/repos/\(repo)/releases/latest")!)
-        req.setValue("BeamNG-Mac-Launcher", forHTTPHeaderField: "User-Agent")
+        req.setValue("Beam4Mac", forHTTPHeaderField: "User-Agent")
         req.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         let (d, r) = try await URLSession.shared.data(for: req)
         guard (r as? HTTPURLResponse)?.statusCode == 200,
@@ -1061,7 +1061,7 @@ final class Launcher: ObservableObject {
         defer { downloading = false; progressTimer?.invalidate(); progressTimer = nil; downloadTask = nil }
         return try await withCheckedThrowingContinuation { cont in
             var req = URLRequest(url: url)
-            req.setValue("BeamNG-Mac-Launcher", forHTTPHeaderField: "User-Agent")
+            req.setValue("Beam4Mac", forHTTPHeaderField: "User-Agent")
             let task = URLSession.shared.downloadTask(with: req) { loc, resp, err in
                 if let err = err as? URLError, err.code == .cancelled { cont.resume(throwing: LauncherError(L("Download cancelled."))); return }
                 if let err { cont.resume(throwing: err); return }
@@ -1450,7 +1450,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         UserDefaults.standard.set(false, forKey: "NSQuitAlwaysKeepsWindows")
     }
     func applicationDidFinishLaunching(_ notification: Notification) {
-        UpdateChecker.shared.start(repo: "j0di3x/beamng-mac-launcher", appName: "BeamNG Launcher")
+        UpdateChecker.shared.start(repo: "j0di3x/Beam4Mac", appName: "Beam4Mac")
         NSWindow.allowsAutomaticWindowTabbing = false
         lockWindows()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { self.lockWindows() }
@@ -1471,11 +1471,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct BeamNGLauncherApp: App {
+struct Beam4MacApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var model = Launcher()
     var body: some Scene {
-        WindowGroup("BeamNG Launcher") {
+        WindowGroup("Beam4Mac") {
             ContentView().environmentObject(model)
         }
         .windowStyle(.hiddenTitleBar)

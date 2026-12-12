@@ -30,7 +30,7 @@ func render(scale: CGFloat) -> NSBitmapImageRep {
     headline.draw(in: NSRect(x: 20, y: H - 74, width: W - 40, height: 34), withAttributes: [
         .font: NSFont.systemFont(ofSize: 20, weight: .semibold),
         .foregroundColor: NSColor(white: 0.11, alpha: 1), .paragraphStyle: title])
-    "Drag BeamNG Launcher onto Applications".draw(in: NSRect(x: 20, y: H - 102, width: W - 40, height: 22), withAttributes: [
+    "Drag Beam4Mac onto Applications".draw(in: NSRect(x: 20, y: H - 102, width: W - 40, height: 22), withAttributes: [
         .font: NSFont.systemFont(ofSize: 13, weight: .regular),
         .foregroundColor: NSColor(white: 0.35, alpha: 1), .paragraphStyle: title])
 
@@ -50,9 +50,9 @@ func render(scale: CGFloat) -> NSBitmapImageRep {
     head.close(); head.fill()
 
     // footer
-    "First launch: right-click BeamNG Launcher and choose Open".draw(in: NSRect(x: 20, y: 40, width: W - 40, height: 18), withAttributes: [
+    "First launch: right-click Beam4Mac and choose Open".draw(in: NSRect(x: 20, y: 40, width: W - 40, height: 18), withAttributes: [
         .font: NSFont.systemFont(ofSize: 12, weight: .medium), .foregroundColor: NSColor(white: 0.30, alpha: 1), .paragraphStyle: title])
-    "Unofficial launcher · github.com/j0di3x/beamng-mac-launcher".draw(in: NSRect(x: 20, y: 20, width: W - 40, height: 16), withAttributes: [
+    "Unofficial launcher · github.com/j0di3x/Beam4Mac".draw(in: NSRect(x: 20, y: 20, width: W - 40, height: 16), withAttributes: [
         .font: NSFont.systemFont(ofSize: 10.5), .foregroundColor: NSColor(white: 0.5, alpha: 1), .paragraphStyle: title])
 
     NSGraphicsContext.restoreGraphicsState()

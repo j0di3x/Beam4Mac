@@ -10,7 +10,7 @@ W=$(ls -d "$R"/containers/wine_installations/*(N/) | head -1)
 GPTK="$R/gptk/$GPTK_VERSION"
 ADDONS="$R/addons"
 LOG="$R/logs/last-launch.log"; mkdir -p "$R/logs"
-fail() { osascript -e "display alert \"BeamNG launcher\" message \"$1\""; echo "$1" >> "$LOG"; exit 1; }
+fail() { osascript -e "display alert \"Beam4Mac\" message \"$1\""; echo "$1" >> "$LOG"; exit 1; }
 [ -x "$W/bin/wine" ] || fail "Wine runtime is missing. Open the launcher and run setup."
 [ -f "$GPTK/external/libd3dshared.dylib" ] || fail "GPTK is not installed. Open the launcher and install the Apple .dmg."
 [ -f "$GAME_DIR/BeamNG.drive.exe" ] || fail "BeamNG.drive.exe not found in: $GAME_DIR"

@@ -1,4 +1,4 @@
-// Update checker shared by WinPlay, BeamNG Launcher and EarBar (keep the copies the same).
+// Update checker shared by WinPlay, Beam4Mac and EarBar (keep the copies the same).
 // Once a day at launch, and from "Check for Updates…", it asks GitHub for the latest release
 // (pre-releases are left out) and offers to download it when it's newer than this app.
 import AppKit

@@ -5,15 +5,16 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>BeamNG Launcher</string>
+	<string>Beam4Mac</string>
 	<key>CFBundleExecutable</key>
-	<string>BeamNGLauncher</string>
+	<string>Beam4Mac</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
+	<!-- keeps the old name on purpose: changing it would reset everyone's settings -->
 	<key>CFBundleIdentifier</key>
 	<string>io.github.beamng-mac-launcher</string>
 	<key>CFBundleName</key>
-	<string>BeamNG Launcher</string>
+	<string>Beam4Mac</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

@@ -1,15 +1,15 @@
 #!/bin/zsh
-# Builds the app and packs it into dist/BeamNG-Launcher-<version>.dmg with a styled
+# Builds the app and packs it into dist/Beam4Mac-<version>.dmg with a styled
 # drag-to-Applications window (background from Tools/make-dmg-background.swift).
 set -e
 cd "${0:A:h}"
 ./build.sh
 VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Resources/Info.plist)
-VOL="BeamNG Launcher"
+VOL="Beam4Mac"
 WORK=$(mktemp -d)
 STAGE="$WORK/stage"
 mkdir -p "$STAGE/.background"
-ditto "build/BeamNG Launcher.app" "$STAGE/BeamNG Launcher.app"
+ditto "build/Beam4Mac.app" "$STAGE/Beam4Mac.app"
 ln -s /Applications "$STAGE/Applications"
 ditto --norsrc --noextattr Resources/dmg-background.tiff "$STAGE/.background/background.tiff"
 
@@ -34,7 +34,7 @@ tell application "Finder"
     set icon size of opts to 96
     set text size of opts to 13
     set background picture of opts to file ".background:background.tiff"
-    set position of item "BeamNG Launcher.app" of container window to {170, 190}
+    set position of item "Beam4Mac.app" of container window to {170, 190}
     set position of item "Applications" of container window to {470, 190}
     update without registering applications
     delay 1
@@ -51,7 +51,7 @@ for i in {1..20}; do [ -f "/Volumes/$VOL/.DS_Store" ] && break; sleep 0.5; done
 sleep 1; sync
 hdiutil detach "/Volumes/$VOL" >/dev/null
 mkdir -p dist
-OUT="dist/BeamNG-Launcher-$VER.dmg"
+OUT="dist/Beam4Mac-$VER.dmg"
 rm -f "$OUT"
 hdiutil convert "$WORK/rw.dmg" -format UDZO -imagekey zlib-level=9 -o "$OUT" >/dev/null
 rm -rf "$WORK"
